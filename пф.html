@@ -1,0 +1,2557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Майнкрафт Журнал Nagibayka</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background: #fff;
+  color: #000;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.App {
+  max-width: 100vw;
+  padding: 0 24px;
+  width: 100%;
+}
+
+/* ================= HEADER ================= */
+.header {
+  margin:20 0px;
+  position: sticky;
+  margin-top: 5%;
+  z-index: 1000;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(0, 0, 0, 0.17);
+  border-radius: 13.5px;
+  padding: 15px 20px;
+  gap: 15px;
+}
+
+.nav-bar {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex: 1;
+  overflow-x: auto;
+  padding-bottom: 5px;
+}
+
+.nav-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-link {
+  font-weight: 700;
+  font-size: clamp(12px, 1.5vw, 19.35px);
+  line-height: 23px;
+  color: #757575;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-link.active,
+.nav-link:hover {
+  color: #000;
+}
+
+.logo {
+  width: 52px;
+  height: 51px;
+  border-radius: 16.5px;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin: 0 10px;
+}
+
+.logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.projects-link {
+  font-weight: 700;
+  font-size: clamp(12px, 1.5vw, 19.35px);
+  line-height: 23px;
+  color: #757575;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+}
+
+.projects-link:hover {
+  color: #000;
+}
+
+.work-button {
+  background: #176ef1;
+  border-radius: 7.74px;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: clamp(8px, 1.5vw, 19.35px);
+  line-height: 23px;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.work-button:hover {
+  background: #1461d8;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(23, 110, 241, 0.3);
+}
+
+/* ================= BURGER MENU ================= */
+.burger {
+  display: none;
+  font-size: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ================= HERO SECTION ================= */
+.hero-section {
+  margin: 20px 0;
+}
+
+.hero-content {
+  display: flex;
+  gap: 25px;
+  padding: 20px;
+  border: 1px solid #d4d4d4;
+  border-radius: 14px;
+  align-items: stretch;
+  max-width: 100%;
+}
+
+.hero-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.hero-title {
+  font-weight: 700;
+  font-size: clamp(12px, 4vw, 28px);
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.hero-description {
+  font-weight: 500;
+  font-size: clamp(10px, 3.5vw, 20px);
+  line-height: 1.4;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+/* Badges */
+.hero-badge,
+.hero-badge-purple,
+.hero-badge-red,
+.hero-badge-orange,
+.hero-badge-beige {
+  display: inline-block;
+  border-radius: 16px;
+  padding: 5px 12px;
+  font-weight: 600;
+  font-size: clamp(8px, 2vw, 16px);
+  color: #fff;
+  margin-bottom: 10px;
+}
+.hero-badge { background: #176ef1; }
+.hero-badge-purple { background: #d017f1; }
+.hero-badge-red { background: #f02751; }
+.hero-badge-orange { background: #8c4a2f; }
+.hero-badge-beige { background: #b9a58a; }
+
+/* Hero controls */
+.image-blocks {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.image-block {
+  width: 44px;
+  height: 40px;
+  background: #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.71px solid #d4d4d4;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.image-block:hover {
+  border-color: #176ef1;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(23, 110, 241, 0.2);
+}
+
+.image-block.active {
+  border-color: #176ef1;
+  background: rgba(23, 110, 241, 0.1);
+  transform: translateY(-2px);
+}
+
+.image-block img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.dots-container {
+  background: #f4f4f4;
+  border-radius: 18px;
+  width: 180px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  position: relative;
+}
+
+.slider-dots-custom {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.custom-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.custom-dot:hover {
+  opacity: 0.7;
+  transform: scale(1.1);
+}
+
+.custom-dot.active {
+  width: 40px;
+  height: 16px;
+  border-radius: 8px;
+}
+
+/* Hero image */
+.hero-image {
+  flex: 1;
+  width: 100%;
+  min-height: 220px;
+  max-height: 380px;
+  height: clamp(200px, 32vw, 360px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-image img,
+.hero-image video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 13.35px;
+}
+
+/* ================= WORK SECTION ================= */
+.work-section {
+  margin: 40px 0;
+}
+
+.work-title-container {
+  max-width: 1920px;
+  margin: 0 auto 40px;
+  text-align: center;
+  padding: 0 15px;
+}
+
+.work-title-text,
+.work-title-strikethrough,
+.work-title-highlight {
+  font-weight: 700;
+  font-size: clamp(12px, 5vw, 23px);
+}
+
+.work-title-highlight {
+  color: #176ef1;
+}
+
+.work-title-strikethrough {
+  text-decoration: line-through;
+}
+
+.work-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.work-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-item-first {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 30px;
+}
+
+.work-icon {
+  flex-shrink: 0;
+  margin-right: 15px;
+}
+
+.work-icon img {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+.unbounded-text,
+.expansion-unbounded {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: clamp(12px, 4vw, 18px);
+}
+
+.sf-pro-text,
+.expansion-sf-pro {
+  font-weight: 500;
+  font-size: clamp(12px, 4vw, 18px);
+}
+
+.contact-container {
+  margin-top: 15px;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: clamp(8px, 3vw, 14px);
+  color: #9d9d9d;
+  line-height: 1.4;
+}
+
+.work-text p {
+  font-weight: 700;
+  font-size: clamp(8px, 2.5vw, 13px);
+  line-height: 25px;
+  color: #9d9d9d;
+}
+
+/* ================= VACANCIES ================= */
+.vacancies-section {
+  margin: 60px 0;
+}
+
+.vacancies-title {
+  font-weight: 700;
+  font-size: clamp(18px, 3.5vw, 32px);
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 0 15px;
+}
+
+.vacancies-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.vacancy-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  outline: 1px solid #d4d4d4;
+  outline-offset: -1px;
+  transition: all 0.3s ease;
+  padding: 20px 20px 20px 90px;
+  min-height: 140px;
+}
+
+.vacancy-card:hover {
+  outline-color: #176ef1;
+  box-shadow: 0 4px 20px rgba(23, 110, 241, 0.1);
+  transform: translateY(-5px);
+}
+
+.vacancy-title {
+  font-weight: 700;
+  font-size: clamp(12px, 2vw, 18px);
+  margin-bottom: 10px;
+}
+
+.vacancy-description {
+  font-weight: 500;
+  font-size: clamp(10px, 1.8vw, 16px);
+  line-height: 1.4;
+  color: #333;
+}
+
+.vacancy-icon-img {
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 9px;
+  object-fit: cover;
+}
+
+/* ================= TEAM SECTION ================= */
+.team-section {
+  margin: 60px 0 40px;
+  width: 100%;
+}
+
+.team-title {
+  font-weight: 700;
+  font-size: clamp(18px, 3.5vw, 32px);
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 0 15px;
+}
+
+.team-card-container {
+	position: relative;
+	max-width: 1024px;
+	margin: 0 auto;
+	padding: 0 15px;
+	height: auto;
+	max-width: 100%;
+	display: block;
+
+}
+
+.team-card {
+  background: #fff;
+  border: 1px solid #d4d4d4;
+  border-radius: 14.3px;
+  position: absolute;
+  display: none;
+}
+
+.team-avatar {
+  position: absolute;
+  width: 61.63px;
+  height: 60.23px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.team-name {
+  position: absolute;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: clamp(12px, 1.8vw, 16px);
+}
+
+.team-role {
+  position: absolute;
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 500;
+  font-size: clamp(10px, 1.5vw, 14px);
+  color: #4f4f4f;
+}
+
+/* Mobile team cards */
+.team-cards-mobile {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  width: 100%;
+  padding: 0 15px;
+}
+
+.team-card-mobile {
+  background: #fff;
+  border: 1px solid #d4d4d4;
+  border-radius: 14px;
+  padding: 15px 15px 15px 80px;
+  min-height: 100px;
+  position: relative;
+}
+
+.team-avatar-mobile {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.team-name-mobile {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 700;
+  font-size: clamp(12px, 1.8vw, 16px);
+  margin-bottom: 5px;
+}
+
+.team-role-mobile {
+  font-family: 'Unbounded', sans-serif;
+  font-weight: 500;
+  font-size: clamp(10px, 1.5vw, 14px);
+  color: #4f4f4f;
+}
+
+/* Large team card */
+.large-team-card {
+  background: #fff;
+  border: 1px solid #d4d4d4;
+  border-radius: 14px;
+  position: relative;
+  padding: 20px;
+  margin-top: 40px;
+  min-height: 200px;
+  max-width: 80%;
+}
+
+.large-team-card-content {
+  position: relative;
+  width: 100%;
+}
+
+.large-team-card-icon {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  left: 20px;
+  top: 20px;
+}
+
+.large-team-card-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.large-team-card-title {
+  font-weight: 700;
+  font-size: clamp(16px, 2.5vw, 22px);
+  line-height: 1.2;
+  margin-bottom: 10px;
+  margin-left: 60px;
+  margin-right: 20px;
+}
+
+.large-team-card-description {
+  font-weight: 500;
+  font-size: clamp(14px, 2vw, 18px);
+  line-height: 1.4;
+  margin-bottom: 15px;
+  margin-left: 60px;
+  margin-right: 20px;
+}
+
+.large-team-card-button {
+  width: 120px;
+  height: 35px;
+  border: 0.875px solid #000;
+  border-radius: 12.25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  margin-left: 60px;
+}
+
+.large-team-card-button:hover {
+  background: #f0f0f0;
+}
+
+.large-team-card-button-text {
+  font-weight: 600;
+  font-size: clamp(12px, 1.8vw, 16px);
+}
+
+/* ================= FOOTER ================= */
+.footer-wrapper {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.footer {
+  width: 100%;
+  min-height: 52px;
+  background: #efefef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.footer-content {
+  max-width: 1920px;
+  width: 100%;
+  padding: 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-text {
+  font-weight: 500;
+  font-size: clamp(10px, 1.2vw, 14px);
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 767px) {
+  .App {
+    padding: 0 12px;
+  }
+
+  .header {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+
+  .nav-bar {
+    gap: 8px;
+    flex: 0.8;
+  }
+
+  .logo {
+    width: 32px;
+    height: 31px;
+    margin: 0 3px;
+  }
+
+  .header-right {
+    gap: 5px;
+    flex: 0.8;
+  }
+
+  .work-button {
+    padding: 5px 8px;
+    border-radius: 5px;
+  }
+
+  /* Burger menu */
+  .burger {
+    display: block;
+  }
+
+  .nav-bar {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    display: none;
+  }
+
+  .nav-bar.active {
+    display: flex;
+  }
+
+  /* Hero */
+  .hero-content {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .hero-text {
+    gap: 10px;
+    padding: 0 15px;
+  }
+
+  .hero-description {
+    margin-bottom: 5px;
+  }
+
+  .image-blocks {
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+
+  .image-block {
+    width: 20px;
+    height: 18px;
+    border-radius: 4px;
+  }
+
+  .image-block img {
+    width: 10px;
+    height: 10px;
+  }
+
+  .dots-container {
+    width: 80px;
+    height: 16px;
+    margin-top: 4px;
+    border-radius: 10px;
+  }
+
+  .custom-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-dot.active {
+    width: 20px;
+    height: 8px;
+  }
+
+  .hero-image {
+    min-height: 100px;
+    max-height: 150px;
+    padding: 0 15px;
+  }
+
+  .hero-image img,
+  .hero-image video {
+    object-fit: contain;
+  }
+
+  /* Work */
+  .work-section {
+    margin: 20px 0;
+  }
+
+  .work-title-container {
+    margin-bottom: 20px;
+    padding: 0 5px;
+  }
+
+  .work-content {
+    gap: 15px;
+  }
+
+  .work-item-first {
+    margin-bottom: 10px;
+  }
+
+  .work-icon img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .contact-container {
+    margin-top: 8px;
+  }
+
+  /* Vacancies */
+  .vacancies-section {
+    margin: 25px 0;
+  }
+
+  .vacancies-title {
+    margin-bottom: 20px;
+    padding: 0 5px;
+  }
+
+  .vacancies-grid {
+    gap: 10px;
+    padding: 0 5px;
+  }
+
+  .vacancy-card {
+    padding: 10px 10px 10px 45px;
+    min-height: 80px;
+    border-radius: 10px;
+  }
+
+  .vacancy-title {
+    margin-bottom: 5px;
+  }
+
+  .vacancy-description {
+    line-height: 1.2;
+  }
+
+  .vacancy-icon-img {
+    width: 25px;
+    height: 25px;
+    left: 10px;
+    border-radius: 6px;
+  }
+
+  /* Team */
+  .team-section {
+    margin: 25px 0 20px;
+  }
+
+  .team-title {
+    margin-bottom: 20px;
+    padding: 0 5px;
+  }
+
+  .team-card-container {
+    padding: 0 5px;
+  }
+
+  .team-cards-mobile {
+    gap: 8px;
+  }
+
+  .team-card-mobile {
+    padding: 8px 8px 8px 40px;
+    min-height: 60px;
+    border-radius: 10px;
+  }
+
+  .team-avatar-mobile {
+    width: 26px;
+    height: 26px;
+    left: 8px;
+  }
+
+  .team-name-mobile {
+    margin-bottom: 2px;
+  }
+
+  .large-team-card {
+    padding: 12px;
+    margin-top: 20px;
+    border-radius: 10px;
+  }
+
+  .large-team-card-icon {
+    width: 22px;
+    height: 22px;
+    left: 12px;
+    top: 12px;
+  }
+
+  .large-team-card-title {
+    margin-left: 36px;
+    margin-right: 12px;
+    margin-bottom: 5px;
+  }
+
+  .large-team-card-description {
+    margin-left: 36px;
+    margin-right: 12px;
+    margin-bottom: 8px;
+  }
+
+  .large-team-card-button {
+    width: 60px;
+    height: 20px;
+    margin-left: 36px;
+    margin-top: 5px;
+    border-radius: 8px;
+  }
+
+  /* Footer */
+  .footer-wrapper {
+    margin-top: 15px;
+  }
+
+  .footer {
+    padding: 10px 0;
+  }
+
+  .footer-content {
+    padding: 0 12px;
+    gap: 8px;
+  }
+}
+
+/* ================= TABLET ================= */
+@media (min-width: 768px) {
+  .header {
+    padding: 15px 30px;
+  }
+
+  .nav-bar {
+    gap: 30px;
+    justify-content: center;
+    overflow-x: visible;
+  }
+
+  .logo {
+    margin: 0 20px;
+  }
+
+  .header-right {
+    gap: 20px;
+  }
+
+  .work-button {
+    padding: 11px 18px;
+  }
+
+  .hero-content {
+    flex-direction: row;
+    min-height: 350px;
+  }
+
+  .hero-text {
+    padding-left: 15px;
+  }
+
+  .hero-image {
+    height: 320px;
+    min-height: 320px;
+  }
+
+  .work-title-text,
+  .work-title-strikethrough,
+  .work-title-highlight {
+    font-size: clamp(12px, 5vw, 42px);
+  }
+
+  .work-content {
+    gap: 40px;
+  }
+
+  .vacancies-grid {
+    gap: 25px;
+  }
+
+  .vacancy-card {
+    padding-left: 100px;
+    height: 150px;
+  }
+
+  .vacancy-icon-img {
+    width: 55px;
+    height: 55px;
+  }
+
+  .team-cards-mobile {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .large-team-card {
+    margin-top: 50px;
+  }
+}
+
+/* ================= DESKTOP ================= */
+@media (min-width: 1024px) {
+  .header {
+    padding: 15px 40px;
+    margin: 30px 0;
+  }
+
+  .nav-bar {
+    gap: 38px;
+  }
+
+  .hero-section {
+    margin: 30px 0;
+  }
+
+  .hero-content {
+    min-height: 400px;
+  }
+
+  .hero-image {
+    height: 367.5px;
+    min-height: 367.5px;
+  }
+
+  .work-title-text,
+  .work-title-strikethrough,
+  .work-title-highlight {
+    font-size: clamp(12px, 5vw, 50px);
+  }
+
+  .work-section {
+    margin: 60px 0;
+  }
+
+  .work-title-container {
+    margin-bottom: 60px;
+  }
+
+  .vacancies-section {
+    margin: 80px 0;
+  }
+
+  .vacancies-title {
+    margin-bottom: 60px;
+  }
+
+  .vacancies-grid {
+    gap: 30px;
+  }
+
+  .vacancy-card {
+    height: 168px;
+    padding-left: 128px;
+  }
+
+  .vacancy-icon-img {
+    width: 60px;
+    height: 59px;
+    left: 46px;
+    top: 39px;
+    transform: none;
+  }
+
+  .team-section {
+    margin: 80px 0;
+
+  }
+
+  .team-title {
+    margin-bottom: 60px;
+  }
+
+  .team-card-container {
+    height: 350px;
+    padding: 0 24px;
+    margin-bottom: 320px;
+	  position: relative;
+    
+  }
+
+  .team-cards-mobile {
+    display: none;
+  }
+
+  .team-card {
+    display: block;
+  }
+
+  /* Absolute layout (desktop) */
+  .team-card:nth-child(1) { width: 316.45px; height: 107.18px; left: 91px; top: 0; }
+  .team-card:nth-child(2) { width: 371.57px; height: 107.18px; left: 426.84px; top: 0; }
+  .team-card:nth-child(3) { width: 353.19px; height: 107.18px; left: 817.8px; top: 0; }
+  .team-card:nth-child(4) { width: 430.65px; height: 107.1px; left: 91px; top: 130px; }
+  .team-card:nth-child(5) { width: 255px; height: 107px; left: 542px; top: 130px; }
+  .team-card:nth-child(6) { width: 255px; height: 107px; left: 817px; top: 130px; }
+  .team-card:nth-child(7) { width: 255px; height: 107px; left: 1092px; top: 130px; }
+  .team-card:nth-child(8) { width: 342px; height: 107px; left: 91px; top: 260px; }
+  .team-card:nth-child(9) { width: 355px; height: 107px; left: 453px; top: 260px; }
+  .team-card:nth-child(10) { width: 355px; height: 107px; left: 828px; top: 260px; }
+  .team-card:nth-child(11) { width: 250px; height: 107px; left: 91px; top: 390px; }
+  .team-card:nth-child(12) { width: 236px; height: 107px; left: 361px; top: 390px; }
+  .team-card:nth-child(13) { width: 300px; height: 107px; left: 617px; top: 390px; }
+  .team-card:nth-child(14) { width: 355px; height: 107px; left: 939px; top: 390px; }
+  .team-card:nth-child(15) { width: 296px; height: 107px; left: 91px; top: 520px; }
+  .team-card:nth-child(16) { width: 296px; height: 107px; left: 407px; top: 520px; }
+  .team-card:nth-child(17) { width: 280px; height: 107px; left: 723px; top: 520px; }
+  .team-card:nth-child(18) { width: 307px; height: 107px; left: 1023px; top: 520px; }
+
+  .team-name {
+    left: 107.18px;
+    top: 25.96px;
+  }
+
+  .team-role {
+    left: 107.18px;
+    top: 58.53px;
+  }
+
+  .team-avatar {
+    left: 23.48px;
+    top: 23.48px;
+  }
+
+  .large-team-card {
+    position: absolute;
+    height: 214px;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 840px;
+    padding: 0;
+    margin-top: 0;
+    z-index: 10;
+  }
+
+  .large-team-card-content {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+  }
+
+  .large-team-card-icon {
+    width: 43px;
+    height: 43px;
+    left: 30px;
+    top: 26px;
+  }
+
+  .large-team-card-title {
+    width: 494px;
+    height: 31px;
+    left: calc(50% - 494px / 2 - 208px);
+    top: 32px;
+    font-size: 26px;
+    margin: 0;
+    position: absolute;
+  }
+
+  .large-team-card-description {
+    width: 953px;
+    height: 93px;
+    left: calc(50% - 953px / 2 + 21.5px);
+    top: 82px;
+    font-size: 26px;
+    margin: 0;
+    position: absolute;
+  }
+
+  .large-team-card-button {
+    width: 115.5px;
+    height: 31.38px;
+    left: 605px;
+    top: 33px;
+    margin: 0;
+    position: absolute;
+  }
+}
+
+/* ================= SMALL MOBILE EXTRA ================= */
+@media (max-width: 374px) {
+  .image-block {
+    width: 18px;
+    height: 16px;
+  }
+
+  .image-block img {
+    width: 9px;
+    height: 9px;
+  }
+
+  .dots-container {
+    width: 70px;
+    height: 14px;
+  }
+
+  .custom-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .custom-dot.active {
+    width: 18px;
+    height: 7px;
+  }
+
+  .hero-image {
+    max-height: 120px;
+  }
+
+  .team-cards-mobile {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ================= FIXES ================= */
+
+/* --- Large team card: desktop placement under hero --- */
+@media (min-width: 1024px) {
+  .large-team-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    left: auto;
+    top: 100%;
+    transform: none;
+    margin: 60px auto 0;
+    padding: 24px;
+  }
+
+  .large-team-card-content,
+  .large-team-card-title,
+  .large-team-card-description,
+  .large-team-card-button {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+
+  .large-team-card-title {
+    margin-left: 60px;
+    margin-bottom: 12px;
+    font-size: clamp(18px, 2vw, 26px);
+  }
+
+  .large-team-card-description {
+    margin-left: 60px;
+    margin-bottom: 16px;
+    font-size: clamp(14px, 1.6vw, 20px);
+  }
+
+  .large-team-card-button {
+    margin-left: 60px;
+  }
+
+  .large-team-card-icon {
+    position: absolute;
+    left: 24px;
+    top: 24px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* --- Global horizontal padding restored --- */
+.hero-section,
+.work-section,
+.vacancies-section,
+.team-section,
+.footer-wrapper {
+  padding-left: clamp(12px, 4vw, 32px);
+  padding-right: clamp(12px, 4vw, 32px);
+}
+
+/* ========== Изменение размеров текста с ограничением ========== */
+/* ========== Навбар  ========== */
+/* ========== clamp(минимальный размер , vw, максимальный размер) текста ========== */
+.nav-link {
+    font-size: clamp(12px, 1.5vw, 19.35px);
+}
+
+.projects-link {
+    font-size: clamp(12px, 1.5vw, 19.35px);
+}
+
+.work-button {
+    font-size: clamp(8px, 1.5vw, 19.35px);
+}
+
+/* ========== Слайд ========== */
+/* ========== HERO SECTION ========== */
+.hero-title {
+    font-size: clamp(12px, 4vw, 28px);
+    line-height: 1.2;
+}
+
+.hero-description {
+    font-size: clamp(10px, 3.5vw, 20px);
+    line-height: 1.4;
+}
+
+.hero-badge,
+.hero-badge-purple,
+.hero-badge-red,
+.hero-badge-orange,
+.hero-badge-beige {
+    font-size: clamp(8px, 2vw, 16px);
+}
+
+/* ========== Работать у нас с нами сектор ========== */
+/* ========== WORK SECTION ========== */
+.work-title-text,
+.work-title-strikethrough,
+.work-title-highlight {
+    font-size: clamp(12px, 5vw, 23px);
+}
+
+.unbounded-text,
+.sf-pro-text,
+.expansion-unbounded,
+.expansion-sf-pro {
+    font-size: clamp(12px, 4vw, 18px);
+}
+
+.contact-container {
+    font-size: clamp(8px, 3vw, 14px);
+}
+
+.work-text p {
+    font-size: clamp(8px, 2.5vw, 13px);
+}
+
+/* ========== VACANCIES блок кода для смены размера текста ========== */
+/* ========== VACANCIES SECTION ========== */
+.vacancies-title {
+    font-size: clamp(18px, 3.5vw, 32px);
+}
+
+.vacancy-title {
+    font-size: clamp(12px, 2vw, 18px);
+}
+
+.vacancy-description {
+    font-size: clamp(10px, 1.8vw, 16px);
+}
+
+/* ========== Часть кода которая отвечает за смену размера текстов в блоке участники ========== */
+/* ========== TEAM SECTION ========== */
+.team-title {
+    font-size: clamp(18px, 3.5vw, 32px);
+}
+
+.team-name,
+.team-name-mobile {
+    font-size: clamp(12px, 1.8vw, 16px);
+}
+
+.team-role,
+.team-role-mobile {
+    font-size: clamp(10px, 1.5vw, 14px);
+}
+/* ========== Карточка ========== */
+/* ========== LARGE TEAM CARD========== */
+.large-team-card-title {
+    font-size: clamp(16px, 2.5vw, 22px);
+}
+
+.large-team-card-description {
+    font-size: clamp(14px, 2vw, 18px);
+}
+
+.large-team-card-button-text {
+    font-size: clamp(12px, 1.8vw, 16px);
+}
+/* ========== FOOTER ========== */
+.footer-text {
+    font-size: clamp(10px, 1.2vw, 14px);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-image {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  z-index: 1;
+}
+
+.hero-text {
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+  .team-cards-mobile {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-height: 100%;
+    overflow: visible;
+  }
+}
+
+
+
+
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .team-card-container {
+    min-width: 1024px;
+    max-width: 1359px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(260px, 1fr));
+    gap: 24px;
+    height: auto !important;
+    justify-items: center;
+  }
+
+  .team-card {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100%;
+    max-width: 360px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1359px) {
+  .team-card {
+    width: 100% !important;
+    max-width: 360px;
+    height: 140px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+  }
+
+  .team-avatar {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+  }
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+
+/* ================= SCALE UP FOR LARGE SCREENS ================= */
+@media (min-width: 1440px){
+
+  .hero-content{
+    border-radius: clamp(20px, 2vw, 45px);
+  }
+  .hero-title {
+    font-size: clamp(36px, 3vw, 130px); /* ограничение */
+  }
+
+  .hero-description {
+    font-size: clamp(15px, 2vw, 80px);
+  }
+  .hero-image{
+    align-self: center;
+  }
+
+/* Увеличиваем все точки слайдера */
+.custom-dot {
+  width: 30px;     /* ширина точки */
+  height: 30px;    /* высота точки */
+  border-radius: 50%; /* делаем круглой */
+}
+
+/* Активная точка */
+.custom-dot.active {
+  width: 50px;     /* активная точка шире */
+  height: 30px;    /* высота может быть меньше ширины для эллипса */
+  border-radius: 50px; /* скругление для эллипса */
+}
+
+
+  .hero-badge,
+  .hero-badge-purple,
+  .hero-badge-red,
+  .hero-badge-orange,
+  .hero-badge-beige{
+  font-size:clamp(25px, 1.5vw, 60px);
+}
+
+
+/* Увеличение самих маленьких блоков */
+.image-blocks .image-block {
+  width: 3vw;   /* увеличить ширину */
+  height: 3vw;  /* увеличить высоту */
+}
+
+.image-blocks .image-block img {
+  width:2vw ;   /* увеличить картинку внутри */
+  height:2vw;
+}
+
+  .work-title-text {
+    font-size: clamp(36px, 4vw, 80px); /* можно поставить ограничение */
+  }
+
+  .work-title-strikethrough {
+    font-size: clamp(25px, 4vw, 80px);
+  }
+
+  .work-title-highlight {
+    font-size: clamp(25px, 4vw, 80px);
+  }
+
+.work-icon img {
+    width: clamp(50px, 2vw, 150px);   /* увеличиваем ширину иконки */
+    height: clamp(50px, 2vw, 150px);  /* увеличиваем высоту иконки */
+  }
+
+  .work-icon {
+    width: clamp(50px, 2vw, 150px);  /* контейнер под иконку */
+    height: clamp(50px, 2vw, 150px);
+  }
+
+  .work-item {
+    padding: 30px;          /* увеличиваем внутренние отступы */
+    gap: 20px;              /* увеличиваем расстояние между элементами внутри */
+  }
+
+  /* контейнер текста внутри work-item */
+  .work-text {
+    font-size: 2vw;       /* размер текста относительно ширины экрана */
+  }
+
+  /* можно также отдельно увеличить span внутри текста */
+  .work-text span {
+    font-size: clamp(25px, 1.5vw, 50px);
+  }
+  .contact-container{
+    font-size: clamp(25px, 1.5vw, 40px);
+  }
+
+  .vacancies-grid {
+    max-width: 80%;
+  }
+
+
+  .vacancies-title{
+    font-size: clamp(36px, 1.5vw, 100px);
+  }
+
+  .vacancy-card {
+    padding: 50px 50px 50px 150px; /* увеличить внутренние отступы */
+    height: 350px;             /* увеличить высоту карточки */
+    width: 100%;
+  }
+
+  .vacancy-title {
+    font-size: clamp(25px, 1.5vw, 60px); /* увеличить размер заголовка */
+  }
+
+  .vacancy-description {
+    font-size: clamp(25px, 1.5vw, 50px); /* увеличить размер описания */
+  }
+
+  .vacancy-icon-img {
+    width: 100px;   /* увеличить иконку */
+    height: 100px;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .team-card-container{
+    max-width: 3840px;
+    width: 100%;
+  }
+  @media (min-width:3600px){
+    .team-card-container{
+      left: 400px;
+    }
+  }
+
+  .large-team-card{
+    max-height: 100%;
+    max-width: 80vw;
+    top: 30px;
+  }
+
+  .large-team-card-icon img{
+    width: clamp(70px, 1vw, 100px);
+    height: clamp(70px, 1vw, 100px);
+  }
+
+  .large-team-card-title{
+    font-size: clamp(25px, 1vw, 55px);
+  }
+
+  .large-team-card-description{
+    font-size: clamp(20px, 1vw, 50px);
+  }
+
+  .large-team-card-button{
+    height: clamp(50px, 2vw, 100px);
+  }
+
+  .large-team-card-button-text{
+    font-size: clamp(10px, 1.5vw, 50px);
+  }
+
+  .large-team-card-title,
+.large-team-card-description{
+    margin-left: 120px; /* 100px иконка + 20px отступ */
+}
+
+
+  .header {
+    min-height: 5vw;
+    border-radius: 20px;
+    width: 100%;
+    height: 100%;           /* увеличить высоту для больших экранов */
+    padding: 0 100px;         /* увеличить отступы */
+  }
+
+
+  .nav-bar {
+    font-size: clamp(25px, 1.5vw, 80px);         /* уже сделал, можно чуть больше */
+    gap: 60px;               /* расстояние между ссылками */
+  }
+
+  .nav-link,
+  .projects-link {
+    font-size:clamp(25px, 1.5vw, 70px);         /* увеличить размер текста */
+  }
+
+  .work-button {
+    font-size:clamp(10px, 1.5vw,60px);
+    padding: clamp(10px, 1.2vw, 60px);      /* увеличить внутренние отступы */
+    border-radius: 15px;     /* скругление */
+  }
+
+  .logo-center img {
+    width: clamp(70px, 2vw, 180px);;
+    height: clamp(70px, 2vw, 180px);;
+  }
+
+
+  .footer {
+    height: 150px;
+  }
+
+  .footer-text {
+    font-size:clamp(10px, 1vw, 50px);
+  }
+
+    body{
+    margin:0 7vw 0 7vw;
+  }
+
+  
+  @media (min-width:1920px) {
+        .team-card-container {
+      height: 1100px;
+  }
+
+  .team-card:nth-child(1) { width: 600px; height: 200px; left: 50px; top: 0; }
+  .team-card:nth-child(2) { width: 850px; height: 200px; left: 690px; top: 0; }
+  .team-card:nth-child(3) { width: 740px; height: 200px; left: 1580px; top: 0; }
+  .team-card:nth-child(4) { width: 950px; height: 200px; left: 0px; top: 240px; }
+  .team-card:nth-child(5) { width: 550px; height: 200px; left: 990px; top: 240px; }
+  .team-card:nth-child(6) { width: 450px; height: 200px; left: 1580px; top: 240px; }
+  .team-card:nth-child(7) { width: 450px; height: 200px; left: 2070px; top: 240px; }
+  .team-card:nth-child(8) { width: 850px; height: 200px; left: 60px; top: 470px; }
+  .team-card:nth-child(9) { width: 750px; height: 200px; left: 950px; top: 470px; }
+  .team-card:nth-child(10) { width: 500px; height: 200px; left: 1750px; top: 470px; }
+  .team-card:nth-child(11) { width: 450px; height: 200px; left: 0px; top: 700px; }
+  .team-card:nth-child(12) { width: 500px; height: 200px; left: 490px; top: 700px; }
+  .team-card:nth-child(13) { width: 550px; height: 200px; left: 1030px; top: 700px; }
+  .team-card:nth-child(14) { width: 750px; height: 200px; left: 1620px; top: 700px; }
+  .team-card:nth-child(15) { width: 670px; height: 200px; left: 100px; top: 930px; }
+  .team-card:nth-child(16) { width: 650px; height: 200px; left: 810px; top: 930px; }
+  .team-card:nth-child(17) { width: 550px; height: 200px; left: 1500px; top: 930px; }
+  .team-card:nth-child(18) { width: 600px; height: 200px; left: 2090px; top: 930px; }
+  }
+
+  .team-avatar {
+    width: 90px;
+    height: 90px;
+    right: 100px;
+  }
+
+  .team-name {
+    font-size: clamp(25px, 1.5vw, 60px);
+    top: 20px;
+    left: 120px;
+  }
+
+  .team-role {
+    font-size: clamp(25px, 1.5vw, 40px);
+    top: 100px;
+  }
+
+  @media (min-width:1920px){
+    .team-title{
+      font-size: 2vw !important;
+    }
+  }  
+
+  @media (max-width:2860px) {
+
+    .team-card-container{
+      left: 200px;
+    }
+
+  .team-card:nth-child(1) { width: 400px; height: 200px; left: 50px; top: 0; }
+  .team-card:nth-child(2) { width: 650px; height: 200px; left: 490px; top: 0; }
+  .team-card:nth-child(3) { width: 540px; height: 200px; left: 1180px; top: 0; }
+  .team-card:nth-child(4) { width: 750px; height: 200px; left: 0px; top: 240px; }
+  .team-card:nth-child(5) { width: 380px; height: 200px; left: 790px; top: 240px; }
+  .team-card:nth-child(6) { width: 280px; height: 200px; left: 1210px; top: 240px; }
+  .team-card:nth-child(7) { width: 320px; height: 200px; left: 1530px; top: 240px; }
+  .team-card:nth-child(8) { width: 650px; height: 200px; left: 60px; top: 470px; }
+  .team-card:nth-child(9) { width: 550px; height: 200px; left: 750px; top: 470px; }
+  .team-card:nth-child(10) { width: 340px; height: 200px; left: 1350px; top: 470px; }
+  .team-card:nth-child(11) { width: 290px; height: 200px; left: 0px; top: 700px; }
+  .team-card:nth-child(12) { width: 320px; height: 200px; left: 330px; top: 700px; }
+  .team-card:nth-child(13) { width: 350px; height: 200px; left: 700px; top: 700px; }
+  .team-card:nth-child(14) { width: 550px; height: 200px; left: 1100px; top: 700px; }
+  .team-card:nth-child(15) { width: 470px; height: 200px; left: 100px; top: 930px; }
+  .team-card:nth-child(16) { width: 450px; height: 200px; left: 610px; top: 930px; }
+  .team-card:nth-child(17) { width: 350px; height: 200px; left: 1100px; top: 930px; }
+  .team-card:nth-child(18) { width: 400px; height: 200px; left: 1490px; top: 930px; }
+
+    .team-avatar {
+    width: 80px;
+    height: 80px;
+    right: 100px;
+  }
+
+  .team-name {
+    font-size: 1.3vw;
+    top: 20px;
+    left: 120px;
+  }
+
+  .team-role {
+    font-size: clamp(25px, 1vw, 40px);
+    top: 80px;
+  }
+    }
+  }
+
+    @media (min-width:1920px) and (max-width:2240px) {
+      .team-card-container{
+        height:700px;
+      }
+
+  .team-card:nth-child(1) { width: 320px; height: 170px; left: 50px; top: 0; }
+  .team-card:nth-child(2) { width: 550px; height: 170px; left: 410px; top: 0; }
+  .team-card:nth-child(3) { width: 440px; height: 170px; left: 1000px; top: 0; }
+  .team-card:nth-child(4) { width: 650px; height: 170px; left: 0px; top: 210px; }
+  .team-card:nth-child(5) { width: 300px; height: 170px; left: 690px; top: 210px; }
+  .team-card:nth-child(6) { width: 230px; height: 170px; left: 1030px; top: 210px; }
+  .team-card:nth-child(7) { width: 280px; height: 170px; left: 1290px; top: 210px; }
+  .team-card:nth-child(8) { width: 500px; height: 170px; left: 60px; top: 410px; }
+  .team-card:nth-child(9) { width: 450px; height: 170px; left: 600px; top: 410px; }
+  .team-card:nth-child(10) { width: 320px; height: 170px; left: 1090px; top: 410px; }
+  .team-card:nth-child(11) { width: 250px; height: 170px; left: 0px; top: 610px; }
+  .team-card:nth-child(12) { width: 300px; height: 170px; left: 290px; top: 610px; }
+  .team-card:nth-child(13) { width: 300px; height: 170px; left: 640px; top: 610px; }
+  .team-card:nth-child(14) { width: 450px; height: 170px; left: 980px; top: 610px; }
+  .team-card:nth-child(15) { width: 370px; height: 170px; left: 100px; top: 810px; }
+  .team-card:nth-child(16) { width: 350px; height: 170px; left: 510px; top: 810px; }
+  .team-card:nth-child(17) { width: 280px; height: 170px; left: 900px; top: 810px; }
+  .team-card:nth-child(18) { width: 320px; height: 170px; left: 1220px; top: 810px; }
+
+    .team-avatar {
+    width: 80px;
+    height: 80px;
+    right: 100px;
+  }
+
+  .team-name {
+    font-size: 1.3vw;
+    top: 20px;
+    left: 120px;
+  }
+
+  .team-role {
+    font-size: clamp(25px, 1vw, 40px);
+    top: 80px;
+  }
+    }
+
+
+    @media (min-width:1440px) and (max-width:1919px) {
+        .team-card-container {
+          left: 100px;
+      height: 300px;
+  }
+
+  .team-card:nth-child(1) { width: 330px; height: 100px; left: 80px; top: 0; }
+  .team-card:nth-child(2) { width: 400px; height: 100px; left: 440px; top: 0; }
+  .team-card:nth-child(3) { width: 380px; height: 100px; left: 870px; top: 0; }
+  .team-card:nth-child(4) { width: 420px; height: 100px; left: 0px; top: 130px; }
+  .team-card:nth-child(5) { width: 220px; height: 100px; left: 450px; top: 130px; }
+  .team-card:nth-child(6) { width: 230px; height: 100px; left: 700px; top: 130px; }
+  .team-card:nth-child(7) { width: 250px; height: 100px; left: 960px; top: 130px; }
+  .team-card:nth-child(8) { width: 370px; height: 100px; left: 100px; top: 260px; }
+  .team-card:nth-child(9) { width: 400px; height: 100px; left: 500px; top: 260px; }
+  .team-card:nth-child(10) { width: 300px; height: 100px; left: 930px; top: 260px; }
+  .team-card:nth-child(11) { width: 220px; height: 100px; left: 50px; top: 390px; }
+  .team-card:nth-child(12) { width: 230px; height: 100px; left: 300px; top: 390px; }
+  .team-card:nth-child(13) { width: 250px; height: 100px; left: 560px; top: 390px; }
+  .team-card:nth-child(14) { width: 300px; height: 100px; left: 840px; top: 390px; }
+  .team-card:nth-child(15) { width: 250px; height: 100px; left: 0px; top: 520px; }
+  .team-card:nth-child(16) { width: 270px; height: 100px; left: 280px; top: 520px; }
+  .team-card:nth-child(17) { width: 250px; height: 100px; left: 580px; top: 520px; }
+  .team-card:nth-child(18) { width: 300px; height: 100px; left: 860px; top: 520px; }
+
+  .team-avatar {
+    width: 70px;
+    height: 70px;
+    right: 100px;
+    top: 10px;
+  }
+
+  .team-name {
+    font-size: clamp(15px, 1vw, 40px);
+    top: 20px;
+    left: 100px;
+  }
+
+  .team-role {
+    font-size: clamp(15px, 1vw, 15px);
+    top: 50px;
+  }
+
+    .vacancy-card {
+    left: 5vw;
+    padding: 50px 50px 50px 150px; /* увеличить внутренние отступы */
+    height: 150px;             /* увеличить высоту карточки */
+    width: 100%;
+  }
+
+    .vacancy-title {
+    font-size: clamp(15px, 1vw, 30px); /* увеличить размер заголовка */
+  }
+
+  .vacancy-description {
+    font-size: clamp(10px, 1vw, 20px); /* увеличить размер описания */
+  }
+
+  .vacancy-icon-img {
+    width: 70px;   /* увеличить иконку */
+    height: 70px;
+    left: 20px;
+    top: 50%;
+  }
+}
+.footer {
+  height: 1vw;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+@media (min-width:2800px) and (max-width:50000px){
+  .header{
+    border-radius: clamp(50px, 1vw, 85px)
+  }
+
+    .hero-title{
+    font-size: clamp(70px, 3vw, 95px);
+  }
+  .hero-description{
+    font-size: clamp(30px, 2vw, 80px);
+  }
+
+  .dots-container{
+    width: 600px;
+    margin-bottom: 100px;
+  }
+  /* Увеличиваем все точки слайдера */
+.custom-dot {
+  width: 90px;     /* ширина точки */
+  height: 90px;    /* высота точки */
+  border-radius: 50%; /* делаем круглой */
+}
+
+/* Активная точка */
+.custom-dot.active {
+  width: 140px;     /* активная точка шире */
+  height: 80px;    /* высота может быть меньше ширины для эллипса */
+  border-radius: 38%; /* скругление для эллипса */
+}
+
+  .work-title-text {
+    font-size: clamp(50px, 4vw, 100px); /* можно поставить ограничение */
+  }
+
+  .work-title-strikethrough {
+    font-size: clamp(40px, 4vw, 100px);
+  }
+
+  .work-title-highlight {
+    padding-left: 20px;
+    font-size: clamp(40px, 4vw, 100px);
+  }
+
+.work-icon img {
+    width: clamp(100px, 2vw, 200px);   /* увеличиваем ширину иконки */
+    height: clamp(100px, 2vw, 200px);  /* увеличиваем высоту иконки */
+  }
+
+  .work-icon {
+    width: clamp(100px, 2vw, 200px);  /* контейнер под иконку */
+    height: clamp(100px, 2vw, 200px);
+  }
+
+  /* можно также отдельно увеличить span внутри текста */
+  .work-text span {
+    font-size: clamp(40px, 1.5vw, 70px);
+  }
+
+  .vacancy-card{
+    border-radius: 40px;
+  }
+
+  .team-card{
+    border-radius: 40px;
+  }
+
+  .large-team-card{
+    width: 75%;
+    border-radius: 50px;
+  }
+
+  .large-team-card-icon img{
+    width: 100px;
+    height: 100px;
+  }
+
+  .large-team-card-description{
+    font-size: clamp(40px,2vw,60px);
+  }
+
+  .large-team-card-title{
+    font-size: clamp(50px,2vw,80px);
+  }
+}
+
+
+</style>
+</head>
+<body>
+<div class="App">
+	<header class="header">
+	<button class="burger" id="burger">☰</button>
+
+	<nav class="nav-bar">
+		<a href="#" class="nav-link active">Главная</a>
+		<a href="#" class="nav-link">Контакты</a>
+		<a href="#" class="nav-link">Вакансии</a>
+	</nav>
+
+	<div class="logo-center">
+		<img src="logo.png" alt="Logo">
+	</div>
+
+	<div class="header-right">
+		<a href="#" class="projects-link">Наши проекты</a>
+		<button class="work-button">Работать с нами</button>
+	</div>
+	</header>
+
+</div>
+
+
+<section class="hero-section">
+	<div class="container">
+	<div class="hero-content" id="hero-slider">
+	</div>
+	</div>
+</section>
+
+<section class="work-section">
+	<div class="work-title-container" id="work-with-us-title">
+		<span class="work-title-text">Работать </span>
+		<span class="work-title-strikethrough">у нас</span>
+		<span class="work-title-text"> </span>
+		<span class="work-title-highlight">с нами</span>
+	</div>
+	<div class="container">
+	<div class="work-content">
+		<div class="work-item">
+			<div class="work-item-first">
+				<div class="work-icon work-icon-positioned">
+					<img src="logo.png" alt="Logo">
+				</div>
+				<div class="work-text">
+					<div class="arayen-text">
+						<span class="unbounded-text">arayen </span>
+						<span class="sf-pro-text">— команда, которая строит независимые и уникальные проекты в рамках Minecraft и за его пределами.</span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="work-item">
+			<div class="work-text">
+				<div class="expansion-text">
+					<span class="expansion-unbounded">Мы расширяемся. </span>
+					<span class="expansion-sf-pro">Если у вас есть идея для нового проекта и желание над ней с нами работать — мы рады сотрудничать. Начать просто:</span>
+				</div>
+				<div class="contact-container" id="contact-telegram">напишите @mineteam_admin в телеграм</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="vacancies-section" id="vacancies-section">
+	<div class="container">
+	<div class="vacancies-title">vacancies</div>
+	<div class="vacancies-grid">
+		<div class="vacancy-card">
+			<div class="vacancy-title">3D моделлер</div>
+			<div class="vacancy-description">Создание моделей в Blockbench средней детализации.</div>
+			<img class="vacancy-icon-img" src="fq.png" alt="Иконка">
+		</div>
+		<div class="vacancy-card">
+			<div class="vacancy-title">3D моделлер</div>
+			<div class="vacancy-description">Создание моделей в Blockbench средней детализации.</div>
+			<img class="vacancy-icon-img" src="fq.png" alt="Иконка">
+		</div>
+		<div class="vacancy-card">
+			<div class="vacancy-title">3D моделлер</div>
+			<div class="vacancy-description">Создание моделей в Blockbench средней детализации.</div>
+			<img class="vacancy-icon-img" src="fq.png" alt="Иконка">
+		</div>
+		<div class="vacancy-card">
+			<div class="vacancy-title">3D моделлер</div>
+			<div class="vacancy-description">Создание моделей в Blockbench средней детализации.</div>
+			<img class="vacancy-icon-img" src="fq.png" alt="Иконка">
+		</div>
+	</div>
+</section>
+
+<section class="team-section">
+	<div class="container">
+	<div class="team-title">team</div>
+	<div class="team-card-container">
+		<!-- Десктопная версия (скрыта на мобильных) -->
+		<div class="team-card">
+			<div class="team-name">myPPotae</div>
+			<div class="team-role">managing director</div>
+			<img class="team-avatar" src="myPPotae.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">eksponate</div>
+			<div class="team-role">director media & creative</div>
+			<img class="team-avatar" src="eksponate.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">imson</div>
+			<div class="team-role">director b2b & technical</div>
+			<img class="team-avatar" src="imson.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">luxash</div>
+			<div class="team-role">director researh & development</div>
+			<img class="team-avatar" src="luxash.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">tech_work</div>
+			<div class="team-role">helper</div>
+			<img class="team-avatar" src="tech_work.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">rish</div>
+			<div class="team-role">video editor</div>
+			<img class="team-avatar" src="rish.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">serqay</div>
+			<div class="team-role">3d modeller</div>
+			<img class="team-avatar" src="serqay.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">Prostoy_Artemka</div>
+			<div class="team-role">Infrastructure admin</div>
+			<img class="team-avatar" src="Prostoy_Artemka.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">pochemuchka</div>
+			<div class="team-role">developer & 3d modeller</div>
+			<img class="team-avatar" src="pochemuchka.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">Vizle</div>
+			<div class="team-role">3d modeller</div>
+			<img class="team-avatar" src="Vizle.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">sixxtn</div>
+			<div class="team-role">builder</div>
+			<img class="team-avatar" src="sixxtn.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">Mediar</div>
+			<div class="team-role">skinmaker</div>
+			<img class="team-avatar" src="Mediar.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">ProTiPro</div>
+			<div class="team-role">3d modeller</div>
+			<img class="team-avatar" src="ProTiPro.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">Nespisnikersni</div>
+			<div class="team-role">developer</div>
+			<img class="team-avatar" src="Nespisnikersni.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">MaKnakezZ</div>
+			<div class="team-role">bilder</div>
+			<img class="team-avatar" src="MaKnakezZ.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">Romich333</div>
+			<div class="team-role">3d modeller</div>
+			<img class="team-avatar" src="Romich333.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">HKachka</div>
+			<div class="team-role">counselor</div>
+			<img class="team-avatar" src="HKachka.png" alt="Avatar">
+		</div>
+		<div class="team-card">
+			<div class="team-name">MrCopeika</div>
+			<div class="team-role">skinmaker</div>
+			<img class="team-avatar" src="MrCopeika.png" alt="Avatar">
+		</div>
+	</div>
+	
+	<!-- Мобильная версия команды -->
+	<div class="team-cards-mobile">
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="myPPotae.png" alt="Avatar">
+			<div class="team-name-mobile">myPPotae</div>
+			<div class="team-role-mobile">managing director</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="eksponate.png" alt="Avatar">
+			<div class="team-name-mobile">eksponate</div>
+			<div class="team-role-mobile">director media & creative</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="imson.png" alt="Avatar">
+			<div class="team-name-mobile">imson</div>
+			<div class="team-role-mobile">director b2b & technical</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="luxash.png" alt="Avatar">
+			<div class="team-name-mobile">luxash</div>
+			<div class="team-role-mobile">director researh & development</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="tech_work.png" alt="Avatar">
+			<div class="team-name-mobile">tech_work</div>
+			<div class="team-role-mobile">helper</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="rish.png" alt="Avatar">
+			<div class="team-name-mobile">rish</div>
+			<div class="team-role-mobile">video editor</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="serqay.png" alt="Avatar">
+			<div class="team-name-mobile">serqay</div>
+			<div class="team-role-mobile">3d modeller</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="Prostoy_Artemka.png" alt="Avatar">
+			<div class="team-name-mobile">Prostoy_Artemka</div>
+			<div class="team-role-mobile">Infrastructure admin</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="pochemuchka.png" alt="Avatar">
+			<div class="team-name-mobile">pochemuchka</div>
+			<div class="team-role-mobile">developer & 3d modeller</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="Vizle.png" alt="Avatar">
+			<div class="team-name-mobile">Vizle</div>
+			<div class="team-role-mobile">3d modeller</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="sixxtn.png" alt="Avatar">
+			<div class="team-name-mobile">sixxtn</div>
+			<div class="team-role-mobile">builder</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="Mediar.png" alt="Avatar">
+			<div class="team-name-mobile">Mediar</div>
+			<div class="team-role-mobile">skinmaker</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="ProTiPro.png" alt="Avatar">
+			<div class="team-name-mobile">ProTiPro</div>
+			<div class="team-role-mobile">3d modeller</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="Nespisnikersni.png" alt="Avatar">
+			<div class="team-name-mobile">Nespisnikersni</div>
+			<div class="team-role-mobile">developer</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="MaKnakezZ.png" alt="Avatar">
+			<div class="team-name-mobile">MaKnakezZ</div>
+			<div class="team-role-mobile">bilder</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="Romich333.png" alt="Avatar">
+			<div class="team-name-mobile">Romich333</div>
+			<div class="team-role-mobile">3d modeller</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="HKachka.png" alt="Avatar">
+			<div class="team-name-mobile">HKachka</div>
+			<div class="team-role-mobile">counselor</div>
+		</div>
+		<div class="team-card-mobile">
+			<img class="team-avatar-mobile" src="MrCopeika.png" alt="Avatar">
+			<div class="team-name-mobile">MrCopeika</div>
+			<div class="team-role-mobile">skinmaker</div>
+		</div>
+	</div>
+	
+	<!-- Большая карточка -->
+	<div class="large-team-card">
+		<div class="large-team-card-content">
+			<div class="large-team-card-icon">
+				<img src="solt.png" alt="Иконка">
+			</div>
+			<div class="large-team-card-title">
+				Мы делаем сайты (и нетолько) на заказ
+			</div>
+			<div class="large-team-card-description">
+				А также выстраиваем линию сотрудничества с другими проектами.
+        <br>
+        Если у вас уже есть готовый проект: большой, маленький, проект на этапе идеи — пишите.
+        <br>
+        Мы всегда готовы инвестировать в good project и коллаборировать.
+			</div>
+			<div class="large-team-card-button" onclick="window.open('https://t.me/mineteam_admin', '_blank');">
+				<span class="large-team-card-button-text">написать</span>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- Футер на всю ширину -->
+<div class="footer-wrapper">
+	<div class="footer">
+		<div class="footer-content">
+			<div class="footer-text footer-website">cайт команды arayen</div>
+			<div class="footer-text footer-contacts">контакты</div>
+		</div>
+	</div>
+</div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+	let currentSlide = 0;
+	const heroSlider = document.getElementById('hero-slider');
+	let slideInterval;
+
+	const iconsJournal = `
+		<div class="image-blocks">
+			<a href="https://www.youtube.com/@minejournal" target="_blank" class="image-block" data-icon="youtube">
+				<img src="youtube.png" alt="YouTube">
+			</a>
+			<a href="https://music.yandex.ru/album/36531237" target="_blank" class="image-block" data-icon="yandex">
+				<img src="yandex.png" alt="Яндекс Музыка">
+			</a>
+			<a href="https://t.me/mine_journal" target="_blank" class="image-block" data-icon="telegram">
+				<img src="telegram.png" alt="Telegram">
+			</a>
+		</div>
+	`;
+
+	const iconsSkintimes = `
+		<div class="image-blocks">
+			<a href="https://t.me/skintimes" target="_blank" class="image-block" data-icon="telegram">
+				<img src="telegram.png" alt="Telegram">
+			</a>
+		</div>
+	`;
+
+	const iconsEvolution = `
+		<div class="image-blocks">
+			<a href="https://t.me/evolution_std" target="_blank" class="image-block" data-icon="telegram">
+				<img src="telegram.png" alt="Telegram">
+			</a>
+			<a href="https://discord.gg/dC6t2Gme" target="_blank" class="image-block" data-icon="discord">
+				<img src="ds.png" alt="Discord">
+			</a>
+		</div>
+	`;
+
+	const iconsBuild = `
+		<div class="image-blocks">
+			<a href="https://t.me/bild_std" target="_blank" class="image-block" data-icon="telegram">
+				<img src="telegram.png" alt="Telegram">
+			</a>
+		</div>
+	`;
+
+	const iconsPodushka = `
+		<div class="image-blocks">
+			<a href="https://t.me/holodnipodushka" target="_blank" class="image-block" data-icon="telegram">
+				<img src="telegram.png" alt="Telegram">
+			</a>
+		</div>
+	`;
+
+	function createDots(slideIndex, activeColor) {
+		let dotsHTML = '<div class="dots-background"></div>';
+		for (let i = 0; i < 5; i++) {
+			const isActive = (i === slideIndex);
+			const opacity = isActive ? '1' : '0.4';
+			const activeClass = isActive ? 'active' : '';
+			const bgColor = isActive ? activeColor : activeColor + '66';
+			dotsHTML += `
+				<div class="custom-dot ${activeClass}" data-slide="${i}" style="background: ${bgColor}; opacity: ${opacity};"></div>
+			`;
+		}
+		return dotsHTML;
+	}
+
+	function showFirstSlide() {
+		currentSlide = 0;
+		heroSlider.innerHTML = `
+			<div class="hero-text">
+				<div class="text-content">
+					<div class="hero-title">Майнкрафт — Журнал</div>
+					<span class="hero-badge">• подкаст и сми о людях</span>
+					<p class="hero-description">
+						Есть много сми о механиках и обновлениях Майнкрафта, но не одного сми о людях, на талантах которых и держится игра. В мае 2025 года мы начали это исправлять.
+					</p>
+					${iconsJournal}
+				</div>
+				<div class="dots-container">
+					<div class="slider-dots-custom">${createDots(0, '#176EF1')}</div>
+				</div>
+			</div>
+			<div class="hero-image">
+				<div class="video-preview"><img class="video-image" src="1.png" alt="Майнкрафт Журнал"></div>
+			</div>
+		`;
+		bindSlideEvents();
+	}
+	function showSecondSlide() {
+		currentSlide = 1;
+		heroSlider.innerHTML = `
+			<div class="hero-text">
+				<div class="text-content">
+					<div class="hero-title">SkinTime's</div>
+					<span class="hero-badge-purple">• медиа о скинах</span>
+					<p class="hero-description">
+						Интервью и встречи с ведущими скинмейкерами индустрии, посты об актуальных новостях и раздачах, статьи и разборы проблем скинмейкерства.
+					</p>
+					${iconsSkintimes}
+				</div>
+				<div class="dots-container">
+					<div class="slider-dots-custom">${createDots(1, '#D017F1')}</div>
+				</div>
+			</div>
+			<div class="hero-image">
+				<div class="video-preview"><img class="video-image" src="2.png" alt="SkinTime's"></div>
+			</div>
+		`;
+		bindSlideEvents();
+	}
+	function showThirdSlide() {
+		currentSlide = 2;
+		heroSlider.innerHTML = `
+			<div class="hero-text">
+				<div class="text-content">
+					<div class="hero-title">evolution</div>
+					<span class="hero-badge-red">• продакшен полного цикла</span>
+					<p class="hero-description">
+						Сайты, плагины, боты, модели, рендеры, скины, анимации — делаем все, что может быть полезно для ваших проектов или вас лично.
+					</p>
+					${iconsEvolution}
+				</div>
+				<div class="dots-container">
+					<div class="slider-dots-custom">${createDots(2, '#F02751')}</div>
+				</div>
+			</div>
+			<div class="hero-image">
+				<div class="video-preview"><img class="video-image" src="4.png" alt="evolution"></div>
+			</div>
+		`;
+		bindSlideEvents();
+	}
+	function showFourthSlide() {
+		currentSlide = 3;
+		heroSlider.innerHTML = `
+			<div class="hero-text">
+				<div class="text-content">
+					<div class="hero-title">билд</div>
+					<span class="hero-badge-orange">• команда билдеров</span>
+					<p class="hero-description">
+						Постройки любой сложности и в любых стилях на заказ.
+					</p>
+					${iconsBuild}
+				</div>
+				<div class="dots-container">
+					<div class="slider-dots-custom">${createDots(3, '#8C4A2F')}</div>
+				</div>
+			</div>
+			<div class="hero-image">
+				<div class="video-preview"><img class="video-image" src="3.png" alt="билд"></div>
+			</div>
+		`;
+		bindSlideEvents();
+	}
+	function showFifthSlide() {
+		currentSlide = 4;
+		heroSlider.innerHTML = `
+			<div class="hero-text">
+				<div class="text-content">
+					<div class="hero-title">холодная сторона подушки</div>
+					<span class="hero-badge-beige">• полу-благотворительный проект</span>
+					<p class="hero-description">
+						Телеграм канал с милыми пикчами с котятами, который не продает рекламу. Вместо неё — трибьют для пожертвований: половина донатов отправляется на еду бездомным котятам, а половина на еду админам.
+					</p>
+					${iconsPodushka}
+				</div>
+				<div class="dots-container">
+					<div class="slider-dots-custom">${createDots(4, '#B9A58A')}</div>
+				</div>
+			</div>
+			<div class="hero-image">
+				<div class="video-preview"><img class="video-image" src="5.png" alt="холодная сторона подушки"></div>
+			</div>
+		`;
+		bindSlideEvents();
+	}
+
+	function bindSlideEvents() {
+		document.querySelectorAll('.custom-dot').forEach(dot => {
+			dot.addEventListener('click', () => {
+				const idx = +dot.getAttribute('data-slide');
+				[showFirstSlide, showSecondSlide, showThirdSlide, showFourthSlide, showFifthSlide][idx]();
+				restartAutoSlide();
+			});
+			dot.addEventListener('mouseenter', () => {
+				if (!dot.classList.contains('active')) dot.style.opacity = '0.7';
+			});
+			dot.addEventListener('mouseleave', () => {
+				if (!dot.classList.contains('active')) dot.style.opacity = '0.4';
+			});
+		});
+		document.querySelectorAll('.image-block').forEach(block => {
+			block.addEventListener('mouseenter', () => {
+				block.style.borderColor = '#176EF1';
+				block.style.transform = 'translateY(-2px)';
+				block.style.boxShadow = '0 4px 12px rgba(23,110,241,0.2)';
+			});
+			block.addEventListener('mouseleave', () => {
+				block.style.borderColor = '#D4D4D4';
+				block.style.transform = 'translateY(0)';
+				block.style.boxShadow = 'none';
+			});
+		});
+	}
+
+	function startAutoSlide() {
+		slideInterval = setInterval(() => {
+			if (currentSlide === 0) showSecondSlide();
+			else if (currentSlide === 1) showThirdSlide();
+			else if (currentSlide === 2) showFourthSlide();
+			else if (currentSlide === 3) showFifthSlide();
+			else showFirstSlide();
+		}, 7000);
+	}
+
+	function restartAutoSlide() {
+		clearInterval(slideInterval);
+		startAutoSlide();
+	}
+
+	showFirstSlide();
+	startAutoSlide();
+	heroSlider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+	heroSlider.addEventListener('mouseleave', restartAutoSlide);
+
+	function scrollToContacts() {
+		const contactElement = document.getElementById('contact-telegram');
+		if (contactElement) {
+			contactElement.scrollIntoView({ 
+				behavior: 'smooth',
+				block: 'center'
+			});
+		}
+	}
+
+	function scrollToWorkWithUs() {
+		const workTitleElement = document.getElementById('work-with-us-title');
+		if (workTitleElement) {
+			workTitleElement.scrollIntoView({ 
+				behavior: 'smooth',
+				block: 'center'
+			});
+		}
+	}
+
+	function scrollToVacancies() {
+		const vacanciesSection = document.getElementById('vacancies-section');
+		if (vacanciesSection) {
+			vacanciesSection.scrollIntoView({ 
+				behavior: 'smooth',
+				block: 'start'
+			});
+		}
+	}
+
+	const contactsLink = document.getElementById('contacts-link');
+	contactsLink.addEventListener('click', function(e) {
+		e.preventDefault();
+		scrollToContacts();
+	});
+
+	const vacanciesLink = document.getElementById('vacancies-link');
+	vacanciesLink.addEventListener('click', function(e) {
+		e.preventDefault();
+		scrollToVacancies();
+	});
+
+	const workWithUsButton = document.getElementById('work-with-us-button');
+	workWithUsButton.addEventListener('click', function() {
+		scrollToWorkWithUs();
+	});
+
+	const homeLink = document.querySelector('.nav-link[href="#"]');
+	homeLink.addEventListener('click', function(e) {
+		e.preventDefault();
+		window.scrollTo({
+			top: 0,
+			behavior: 'smooth'
+		});
+		document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+		this.classList.add('active');
+	});
+});
+	const burger = document.querySelector('.burger');
+	const nav = document.querySelector('.nav-bar');
+
+	burger.addEventListener('click', () => {
+		nav.classList.toggle('active');
+	});
+
+	document.querySelectorAll('.nav-link').forEach(link => {
+	link.addEventListener('click', () => {
+		nav.classList.remove('active');
+	});
+});
+</script>
+</body>
+</html>
